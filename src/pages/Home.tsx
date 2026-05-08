@@ -4,15 +4,18 @@ import TodoList from "../components/TodoList";
 import todosApi from "../api/todosApi";
 import type { Todo } from "../types/Todo";
 
+/*
+test data if you don't have the backend
 const initialTodos: Todo[] = [
   { id: 1, title: "Learn React", completed: false },
   { id: 2, title: "Build Django API", completed: true },
   { id: 3, title: "Connect frontend to backend", completed: false },
 ];
+*/
 
 export default function Home() {
-  const [todos, setTodos] = useState<Todo[]>(initialTodos);
-/*
+  const [todos, setTodos] = useState<Todo[]>([]);
+
   useEffect(() => {
     loadTodos();
   }, []);
@@ -60,7 +63,7 @@ export default function Home() {
       console.error("Failed to toggle todo:", error);
     }
   }
-*/
+
 function addTodo(title: string) {
     const newTodo: Todo = {
       id: Date.now(),
